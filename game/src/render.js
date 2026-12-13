@@ -476,17 +476,18 @@ function drawTitle(ctx, ui) {
   const maps = [
     ['map0', 'MAP 1 — Emberford Fields', '7 foes · learn forest, hill and shrine'],
     ['map1', 'MAP 2 — The Sunken Causeway', '9 foes · cross Ashwater under lancer fire'],
-    ['map2', 'MAP 3 — The Ledger Vault', '10 foes + Vael, Keeper of the Ledger (boss)'],
+    ['map2', 'MAP 3 — The Ledger Vault', '8 foes + Vael, Keeper of the Ledger (boss)'],
   ];
   maps.forEach(([id, title, sub], i) => {
     const y = 220 + i * 92;
-    panel(ctx, 340, y, 600, 80);
+    // Button first (it paints its own face), then the words on top of it.
+    button(ctx, ui, id, 340, y, 600, 80, '', { font: 1 });
     ctx.fillStyle = GOLD; ctx.font = 'bold 22px Georgia, serif'; ctx.textAlign = 'center';
     ctx.fillText(title, CANVAS_W / 2, y + 14);
     ctx.fillStyle = DIM; ctx.font = '14px Georgia, serif';
     ctx.fillText(sub, CANVAS_W / 2, y + 44);
-    button(ctx, ui, id, 340, y, 600, 80, '', { font: 1 });
-    ctx.fillStyle = 'transparent';
+    ctx.fillStyle = '#ffb703'; ctx.font = 'bold 12px Georgia, serif';
+    ctx.fillText('▶  PLAY', CANVAS_W / 2, y + 62);
   });
   ctx.fillStyle = DIM; ctx.font = '14px Georgia, serif';
   ctx.fillText('Tap / click a map to begin. Touch, mouse and keyboard all play: tap hero tile → tap blue tile → tap foe → STRIKE.', CANVAS_W / 2, 520);
