@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ember Ledger — turn-based tactics: 5 heroes, 3 maps, boss finale</title>
+<meta name="description" content="Ember Ledger is a turn-based tactics game: 5 heroes, 5 classes, 9 abilities, 3 campaign maps, 14 enemy kinds and a boss finale. Read the ground, preview every strike, then commit.">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #171008; }
+  #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  /* Read aloud, never shown: the status line screen readers announce. */
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="Ember Ledger: a turn-based tactics game. Move five heroes on a grid, preview each strike, defeat the enemy force on three maps and face Vael, Keeper of the Ledger."></canvas>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
